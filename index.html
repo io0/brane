@@ -420,6 +420,7 @@ document.body.appendChild(renderer.domElement);
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(50, window.innerWidth / window.innerHeight, 0.1, 500);
+camera.up.set(0, 0, 1);
 camera.position.set(15, 10, 30);
 
 const orbitControls = new OrbitControls(camera, renderer.domElement);
@@ -475,9 +476,9 @@ async function init() {
 
     orbitControls.target.copy(center);
     camera.position.set(
-      center.x + size.x * 1.5,
-      center.y + size.y * 0.5,
-      center.z + size.z * 0.3
+      center.x,
+      center.y + Math.max(size.x, size.z) * 1.2,
+      center.z
     );
     orbitControls.update();
 
